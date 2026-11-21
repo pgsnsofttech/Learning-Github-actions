@@ -1,0 +1,12 @@
+name: myfirstgithub
+on: 
+ push: 
+  branches: 
+    - main
+jobs:
+  build: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: deployment
+        run: echo "deploymenting "
+   
