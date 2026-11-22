@@ -21,11 +21,11 @@ jobs:
         ls -lrt >>artifactory/hostname.txt
         pwd
         hostname
-     - name: single file
+     - name: multiple files
        uses: actions/upload-artifact@v7
        with:
-        name: upload artifact
-        path: ./worldartifact.txt
+        name: upload artifacts to artifactory
+        path: /artifactory
 
 
          
