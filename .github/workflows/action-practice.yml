@@ -58,7 +58,20 @@ jobs:
        run: |
         ls -lrt
         pwd
-        
+ job3: 
+   runs-on: ubuntu-latest
+   steps:
+     - name: before download directory
+       run: |
+        ls -lrt
+        pwd
+     - name : download directory
+       uses: actions/download-artifact@v7
+       with:
+        name: upload a directory
+        run: |
+         ls -lrt
+         pwd      
       
 
 
