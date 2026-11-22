@@ -9,6 +9,11 @@ jobs:
     steps:
       - name: deployment
         run: echo "deploymenting "
+      - name: checking hostname
+        run: hostname
+      - name: checking date
+        run: |
+         echo "checking date '${date}'
   build2: 
     runs-on: ubuntu-latest
     steps:
