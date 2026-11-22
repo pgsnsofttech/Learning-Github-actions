@@ -34,5 +34,5 @@ jobs:
          echo "checking date :" 
          TZ=Asia/Singapore
       - name: checking runner info
-        run: sw_versions   
+        run: sw_vers 
    
