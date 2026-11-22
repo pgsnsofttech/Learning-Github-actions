@@ -103,22 +103,9 @@ jobs:
      - name: after download artifact
        run: |
          echo " singlie files uploaded to a custom directory"
-         ls -lrt single-file-upload
+         ls -lrt singlefile
          echo " multiple files uploaded to a custom directory"
          ls -lrt  multidirectory
           pwd     
-      
-
-
-         
-
-        
-        
-
-        
-        
-       
- 
-   
 
    
