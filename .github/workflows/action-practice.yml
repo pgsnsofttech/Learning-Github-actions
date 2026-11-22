@@ -9,14 +9,22 @@ jobs:
   steps:
      - name: step1
        run: |
-        ls -lrt
-        echo "pwd" >> myartifact.txt
-        hostname
+        mkdir artifactory
+        echo "ls -lrt" >>artifactory/list.txt
+        echo "pwd" >>myartifact.txt
+        echo "hostname" >> artifactory/hostname.txt
      - name: upload single file
        uses: actions/upload-artifact@v7
        with:
         name: single-file-upload
-        path : ./myartifact.txt 
+        path : ./myartifact.txt
+     - name: upload directory
+       uses: actions/upload-artifact@v7
+       with:
+        name: upload a directory
+        path : artifactory/
+
+        
       
 
 
