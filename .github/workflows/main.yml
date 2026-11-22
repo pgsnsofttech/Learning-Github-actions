@@ -26,7 +26,7 @@ jobs:
         run: systeminfo
      
   job3: 
-    runs-on: macos-latest-latest
+    runs-on: macos-latest
     needs: [job1,job2]
     steps:
       - name: checking date
