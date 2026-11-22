@@ -13,16 +13,18 @@ jobs:
         echo "ls -lrt" >>artifactory/list.txt
         echo "pwd" >>myartifact.txt
         echo "hostname" >> artifactory/hostname.txt
+        
      - name: upload single file
        uses: actions/upload-artifact@v7
        with:
         name: single-file-upload
         path : ./myartifact.txt
+        
      - name: upload directory
        uses: actions/upload-artifact@v7
        with:
         name: upload a directory
-        path : artifactory/
+        path : artifactory/ 
         
      - name : upload from multiple paths
        uses: actions/upload-artifact@v7
@@ -40,8 +42,22 @@ jobs:
          artifactory/
          ./myartifact.txt
          !**/hostname.txt
-        
-
+         
+ job2: 
+   runs-on: ubuntu-latest
+   steps:
+     - name: before download artifact
+       run: |
+        ls -lrt
+        pwd
+     - name : download single file
+       uses: actions/download-artifact@v7
+       with:
+        name: single-file-upload     
+     - name: after download artifact
+       run: |
+        ls -lrt
+        pwd
         
       
 
