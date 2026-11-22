@@ -1,9 +1,9 @@
 name: myfirstgithub
 on: 
- schedule:
-   - cron: "5 * * * *"
- workflow_dispatch: 
  push: 
+ schedule:
+   - cron: '5 * * * *'
+ workflow_dispatch: 
 jobs:
   job1: 
     runs-on: ubuntu-latest
