@@ -1,0 +1,27 @@
+name: Check-out
+on: 
+ push: 
+  branches: 
+   - main
+jobs:
+ job1:
+  runs-on: ubuntu-latest
+  steps:
+     - name: step1
+       run: |
+        ls-lrt
+        pwd
+        hostname
+     - name: step2- checkout
+       uses: actions/checkout@v6
+     - name: step3
+       run:  |
+        ls-lrt
+        pwd
+        hostname
+        
+       
+ 
+   
+
+   
