@@ -1,9 +1,8 @@
 name: myfirstgithub
 on: 
- push: 
  schedule:
    - cron: '5 * * * *'
- workflow_dispatch: 
+     timezone: "Asia/Kolkata"
 jobs:
   job1: 
     runs-on: ubuntu-latest
