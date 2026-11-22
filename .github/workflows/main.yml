@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: checking the runer ifo
         shell: pwsh
-        run: get-computer-info
+        run: systeminfo
      
   job3: 
     runs-on: macos-latest-latest
