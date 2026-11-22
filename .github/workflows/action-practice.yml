@@ -27,7 +27,7 @@ jobs:
      - name : upload from multiple paths
        uses: actions/upload-artifact@v7
        with:
-        name: upload a directory
+        name: upload multiple paths
         path : |
          artifactory/
          ./myartifact.txt
