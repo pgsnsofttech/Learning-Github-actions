@@ -18,7 +18,7 @@ jobs:
          echo "checking date :" 
          TZ=Asia/Kolkata date
   job2: 
-    runs-on: windows-latest-latest
+    runs-on: windows-latest
     needs: job1
     steps:
       - name: checking the runer ifo
