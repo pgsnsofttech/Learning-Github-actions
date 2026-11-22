@@ -11,23 +11,28 @@ jobs:
         run: echo "deploymenting "
       - name: checking hostname
         run: hostname
+      - name: check os
+        run: cat /etc/os-release
       - name: checking date
         run: |
          echo "checking date :" 
          TZ=Asia/Kolkata date
   job2: 
-    runs-on: ubuntu-latest
+    runs-on: windows-latest-latest
     needs: job1
     steps:
-      - name: check os
-        run: cat /etc/os-release
+      - name: checking the runer ifo
+        shell: pwsh
+        run: get-computer-info
+     
   job3: 
-    runs-on: ubuntu-latest
+    runs-on: macos-latest-latest
     needs: [job1,job2]
     steps:
       - name: checking date
         run: |
          echo "checking date :" 
          TZ=Asia/Singapore
-   
+      - name: checking runner info
+        run: sw_versions   
    
