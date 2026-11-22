@@ -9,4 +9,10 @@ jobs:
     steps:
       - name: deployment
         run: echo "deploymenting "
+  build2: 
+    runs-on: ubuntu-latest
+    steps:
+      - name: check os
+        run: cat /etc/os-release
+   
    
