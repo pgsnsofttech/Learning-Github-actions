@@ -45,6 +45,7 @@ jobs:
          
  job2: 
    runs-on: ubuntu-latest
+   needs: job1
    steps:
      - name: before download artifact
        run: |
@@ -60,6 +61,7 @@ jobs:
         pwd
  job3: 
    runs-on: ubuntu-latest
+   needs: job1
    steps:
      - name: before download directory
        run: |
