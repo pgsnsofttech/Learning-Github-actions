@@ -71,9 +71,10 @@ jobs:
        uses: actions/download-artifact@v7
        with:
         name: upload a directory
-        run: |
+     - name: after download artifact
+       run: |
          ls -lrt
-         pwd      
+          pwd      
       
 
 
