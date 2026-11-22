@@ -79,7 +79,7 @@ jobs:
    runs-on: ubuntu-latest
    needs: job1
    steps:
-     - name: creating directories to upload custom folders
+     - name: creating directories to download artifacts
        run: |
         mkdir -p singlefile
         mkdir -p multidirectory
