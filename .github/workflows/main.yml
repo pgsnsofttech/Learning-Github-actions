@@ -4,7 +4,7 @@ on:
   branches: 
     - main
 jobs:
-  build: 
+  job1: 
     runs-on: ubuntu-latest
     steps:
       - name: deployment
@@ -15,10 +15,19 @@ jobs:
         run: |
          echo "checking date :" 
          TZ=Asia/Kolkata date
-  build2: 
+  job2: 
     runs-on: ubuntu-latest
+    needs: job1
     steps:
       - name: check os
         run: cat /etc/os-release
+  job3: 
+    runs-on: ubuntu-latest
+    needs: [job1,job2]
+    steps:
+      - name: checking date
+        run: |
+         echo "checking date :" 
+         TZ=Asia/Singapore
    
    
