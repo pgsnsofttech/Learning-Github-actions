@@ -23,6 +23,15 @@ jobs:
        with:
         name: upload a directory
         path : artifactory/
+        
+     - name : upload from multiple paths
+       uses: actions/upload-artifact@v7
+       with:
+        name: upload a directory
+        path : |
+         artifactory/
+         ./myartifact.txt
+        
 
         
       
