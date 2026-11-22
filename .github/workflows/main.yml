@@ -13,7 +13,8 @@ jobs:
         run: hostname
       - name: checking date
         run: |
-         echo "checking date " TZ=Asia/Kolkata date
+         echo "checking date :" 
+         TZ=Asia/Kolkata date
   build2: 
     runs-on: ubuntu-latest
     steps:
