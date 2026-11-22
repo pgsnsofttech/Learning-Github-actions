@@ -10,9 +10,14 @@ jobs:
      - name: step1
        run: |
         ls -lrt
-        pwd
+        echo "pwd" >> myartifact.txt
         hostname
-
+     - name: upload single file
+       uses: actions/upload-artifact@v7
+       with:
+        name: single-file-upload
+        path : ./myartifact.txt 
+      
 
 
          
