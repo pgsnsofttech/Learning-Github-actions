@@ -31,6 +31,15 @@ jobs:
        with:
         name: upload artifact
         path: artifactory/
+     - name: multiple paths
+       uses: actions/upload-artifact@v7
+       with:
+        name: upload artifact
+        path: |
+         artifactory/
+         ./worldartifact.txt
+
+        
         
 
         
