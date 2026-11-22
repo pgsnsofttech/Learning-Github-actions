@@ -4,9 +4,7 @@ on:
    - cron: '*/5 * * * *'
      timezone: "Asia/Kolkata"
  workflow_dispatch: 
- push: 
-  branches: 
-    - main
+
 jobs:
   job1: 
     runs-on: ubuntu-latest
