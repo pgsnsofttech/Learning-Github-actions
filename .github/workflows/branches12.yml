@@ -11,6 +11,8 @@ jobs:
      - name: step1
        run: |
         mkdir artifactory
+        mkdir -p singlefile
+        mkdir -p multidirectory
         echo "ls -lrt" >>artifactory/list.txt
         echo "pwd" >>myartifact.txt
         echo "hostname" >> artifactory/hostname.txt
