@@ -60,3 +60,35 @@ jobs:
        run: |
         ls -lrt
         pwd
+ job3: 
+   runs-on: ubuntu-latest
+   needs: job1
+   steps:
+     - name: creating directories to upload custom folders
+       run: |
+        mkdir -p singlefile
+        mkdir -p multidirectory
+        ls -lrt
+        pwd
+     - name: download single file
+       uses: actions/download-artifact@v7
+       with:
+        name: single-file-upload
+        path : singlefile
+    
+     - name: before download directory
+       run: |
+        ls -lrt
+        pwd
+     - name : download directory
+       uses: actions/download-artifact@v7
+       with:
+        name: upload a directory
+        path: multidirectory
+     - name: after download artifact
+       run: |
+         echo " singlie files uploaded to a custom directory"
+         ls -lrt single-file-upload
+         echo " multiple files uploaded to a custom directory"
+         ls -lrt  multidirectory
+          pwd   
