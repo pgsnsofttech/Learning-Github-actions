@@ -4,6 +4,9 @@ on:
   branches: 
    - dev
    - feature
+ pull_request: 
+  branches: 
+     - main
 jobs:
  job1:
   runs-on: ubuntu-latest
@@ -13,6 +16,7 @@ jobs:
         mkdir artifactory
         mkdir -p singlefile
         mkdir -p multidirectory
+        mkdir -p multidirectory2
         echo "ls -lrt" >>artifactory/list.txt
         echo "pwd" >>myartifact.txt
         echo "hostname" >> artifactory/hostname.txt
