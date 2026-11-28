@@ -72,5 +72,21 @@ jobs:
        run: |
         echo "Using GitHub expression: ${{ env.app_env }}"
         echo "Using Linux variable: $app_env"
-     
- 
+ staging:
+   runs-on: ubuntu-latest
+   steps:
+     - name: deploying staging environment
+       run: |
+        echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
+        echov "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
+   environment: 
+     name: staging 
+ production:
+   runs-on: ubuntu-latest
+   steps:
+     - name: deploying prod environment
+       run: |
+        echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
+        echov "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
+   environment: 
+     name: production
