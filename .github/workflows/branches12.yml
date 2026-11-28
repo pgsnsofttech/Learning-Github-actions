@@ -2,8 +2,7 @@ name: Check-out
 on: 
  push: 
   branches: 
-   - dev
-   - feature
+   - main
  pull_request: 
   branches: 
      - main
@@ -66,4 +65,7 @@ jobs:
        run: |
         ls -lrt
         pwd
+     - name: testing fail job
+       run: exit 0
+     
  
