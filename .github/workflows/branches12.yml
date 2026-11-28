@@ -70,6 +70,7 @@ jobs:
        run: exit 0
      - name: testing-environment-variables
        run: |
-         echo "environment name is ${{env.app_env}}
+        echo "Using GitHub expression: ${{ env.app_env }}"
+        echo "Using Linux variable: $app_env"
      
  
