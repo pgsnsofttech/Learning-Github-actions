@@ -66,4 +66,7 @@ jobs:
        run: |
         ls -lrt
         pwd
+     - name: testing fail job
+       run: exit code1
+     
  
