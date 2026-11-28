@@ -78,7 +78,7 @@ jobs:
      - name: deploying staging environment
        run: |
         echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
-        echov "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
+        echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
    environment: 
      name: staging 
  production:
@@ -87,6 +87,6 @@ jobs:
      - name: deploying prod environment
        run: |
         echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
-        echov "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
+        echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
    environment: 
      name: production
