@@ -81,6 +81,7 @@ jobs:
         echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
    environment: 
      name: staging 
+   if: github.ref == 'ref/heads/dev'
  production:
    runs-on: ubuntu-latest
    steps:
@@ -90,3 +91,4 @@ jobs:
         echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
    environment: 
      name: production
+   if: github.ref == 'ref/heads/main'
