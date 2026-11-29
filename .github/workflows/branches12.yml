@@ -20,8 +20,3 @@ jobs:
            pip install -r requirements.txt
        - name : run pythont test
          run: pytest
-           
-           
-       requirements.txt
-    
- 
