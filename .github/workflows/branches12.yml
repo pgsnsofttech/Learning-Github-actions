@@ -83,8 +83,10 @@ jobs:
    environment: 
      name: staging 
    if: github.ref == 'refs/heads/dev'
+ 
  production:
    runs-on: ubuntu-latest
+   needs: job2
    steps:
      - name: deploying prod environment
        run: |
