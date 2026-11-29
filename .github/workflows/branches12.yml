@@ -4,98 +4,22 @@ on:
   branches: 
    - main
    - dev
-env:
-  app_env: production
-  
 jobs:
- job1:
-  runs-on: ubuntu-latest
-  steps:
-     - name: step1
-       run: |
-        mkdir artifactory
-        mkdir -p singlefile
-        mkdir -p multidirectory
-        mkdir -p multidirectory2
-        echo "ls -lrt" >>artifactory/list.txt
-        echo "pwd" >>myartifact.txt
-        echo "hostname" >> artifactory/hostname.txt
-        
-     - name: upload single file
-       uses: actions/upload-artifact@v7
-       with:
-        name: single-file-upload
-        path : ./myartifact.txt
-        
-     - name: upload directory
-       uses: actions/upload-artifact@v7
-       with:
-        name: upload a directory
-        path : artifactory/ 
-        
-     - name : upload from multiple paths
-       uses: actions/upload-artifact@v7
-       with:
-        name: upload multiple paths
-        path : |
-         artifactory/
-         ./myartifact.txt
-         
-     - name : upload from multiple paths with exclusion
-       uses: actions/upload-artifact@v7
-       with:
-        name: upload multiple paths with exclusion
-        path : |
-         artifactory/
-         ./myartifact.txt
-         !**/hostname.txt
-         
- job2: 
-   runs-on: ubuntu-latest
-   needs: job1
-   steps:
-     - name: before download artifact
-       run: |
-        ls -lrt
-        pwd
-     - name : download single file
-       uses: actions/download-artifact@v7
-       with:
-        name: single-file-upload     
-     - name: after download artifact
-       run: |
-        ls -lrt
-        pwd
-     - name: testing fail job
-       run: exit 0
-     - name: testing-environment-variables
-       run: |
-        echo "Using GitHub expression: ${{ env.app_env }}"
-        echo "Using Linux variable: $app_env"
-        echo "github branch name: ${{github.ref}}"
- staging:
-   runs-on: ubuntu-latest
-   steps:
-     - name: deploying staging environment
-       run: |
-        echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
-        echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
-   environment: 
-     name: staging 
-   if: github.ref == 'refs/heads/dev'
+   Unit-test-case:
+    runs-on: ubuntu-latest
+    steps:
+       - name: checkout python code
+         uses: actions/checkout@v5.1.0
+       - name: setup python
+         uses: actions/setup-python@v7.1.0
+       - name: install dependecies
+         run: | 
+           python -m pip install --upgrade pip
+           pip install -r requirements.txt
+       - name : run pythont test
+         run: pytest
+           
+           
+       
+    
  
- production:
-   runs-on: ubuntu-latest
-   needs: job2
-   steps:
-     - name: Check branch
-       run: |
-        echo "Branch: $GITHUB_REF"
-     - name: deploying prod environment
-       run: |
-        echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
-        echo "[INFO] PASSWORD IS ${{secrets.PASSWORD}}"
-   environment: 
-     name: production
-   if: github.ref == 'refs/heads/main'
-   
