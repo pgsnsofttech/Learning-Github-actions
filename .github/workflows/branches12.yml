@@ -1,4 +1,3 @@
-
 name: Check-out
 on:
   push:
@@ -35,11 +34,9 @@ jobs:
             --cov-report=term-missing \
             -v
           ls -l reports/
-
       - name: Upload test results
-        if: always()
         uses: actions/upload-artifact@v7
         with:
           name: unit-test-results
           path: reports/
-          if-no-files-found: warn
+         
