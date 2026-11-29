@@ -72,7 +72,7 @@ jobs:
        run: |
         echo "Using GitHub expression: ${{ env.app_env }}"
         echo "Using Linux variable: $app_env"
-        echo "github branch name: ${{github.head_ref}}
+        echo "github branch name: ${{github.head_ref}}"
  staging:
    runs-on: ubuntu-latest
    steps:
