@@ -88,6 +88,9 @@ jobs:
    runs-on: ubuntu-latest
    needs: job2
    steps:
+     - name: Check branch
+       run: |
+        echo "Branch: $GITHUB_REF"
      - name: deploying prod environment
        run: |
         echo "[info] deploying in ${{vars.HOSTNAME}} environment user is ${{vars.USER}}"
@@ -95,3 +98,4 @@ jobs:
    environment: 
      name: production
    if: github.ref == 'refs/heads/main'
+   
