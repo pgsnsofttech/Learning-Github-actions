@@ -26,4 +26,11 @@ jobs:
         run: |
          mkdir -p reports
          python3 -m pytest --junitxml=reports/unit-test-results.xml --cov=app --cov-report=xml:reports/coverage.xml --cov-report=term-missing -v
+      - name: upload-artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          path: reports/
+          
+        
+         
          
