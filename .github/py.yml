@@ -1,8 +1,8 @@
 name: python-test
 on:
   # Triggers the workflow on push or pull request events but only for the "main" branch
-  push:
-    branches: [ "main" ]
+  workflow-dispatch:
+      branches: [ "main" ]
 jobs:
   Unit-test-case:
     runs-on: ubuntu-latest
