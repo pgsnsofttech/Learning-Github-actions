@@ -24,11 +24,11 @@ jobs:
           ls -l reports/
 
       - name: Upload test results
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@v4
         with:
           name: unit-test-results
-          path: reports/
-job1:
+          path: reports
+
   codeql-analysis:
     runs-on: ubuntu-latest
     permissions:
@@ -36,17 +36,17 @@ job1:
       contents: read
       security-events: write
 
-      strategy:
+    strategy:
        matrix:
         language: [ 'python' ]
-      steps:
+    steps:
        - name: Checkout repository
          uses: actions/checkout@v5.1.0
       
        - name: Initialize CodeQL
          uses: github/codeql-action/init@v3
          with:
-         languages: ${{ matrix.language }}
+          languages: ${{ matrix.language }}
 
        - name: codeql analysis
          uses: github/codeql-action/analyze@v3
