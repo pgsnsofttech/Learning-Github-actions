@@ -51,7 +51,7 @@ jobs:
        - name: codeql analysis
          uses: github/codeql-action/analyze@v3
          with:
-         category: 'security'
+          category: 'security'
 
 
 
