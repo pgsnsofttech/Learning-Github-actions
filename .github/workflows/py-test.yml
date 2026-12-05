@@ -28,8 +28,8 @@ jobs:
         with:
           name: unit-test-results
           path: reports/
-
-codeql-analysis:
+job1:
+  codeql-analysis:
     runs-on: ubuntu-latest
     permissions:
       actions: read
