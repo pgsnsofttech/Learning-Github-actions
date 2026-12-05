@@ -1,9 +1,6 @@
 name: Check-out
 on: 
- push: 
-  branches: 
-   - main
-   - dev
+ workflow_dispatch:  
 env:
   app_env: production
   
